@@ -1,0 +1,8 @@
+psycopg2 
+ttkbootstrap
+pillow 
+pandas
+matplotlib
+openpyxl
+reportlab
+plyer
