@@ -18,127 +18,100 @@ from services.settings_service import SettingsService
 from PIL import Image
 from PIL import ImageTk
 
+
+# DASHBOARD UI CLASS
 class DashboardUI:
     
-
     def __init__(self, root):
-
         self.root = root
 
+        # Fetch basic gym settings like the gym name to display in the window title
         settings = SettingsService.get_settings()
-
         gym_name = settings[1]
-
         self.root.title(gym_name)
 
+        # Create the main container frame that will hold the sidebar and the content area
         self.main_frame = tb.Frame(root)
         self.main_frame.pack(fill="both", expand=True)
 
-        # ================= SIDEBAR =================
 
+
+        # ================= SIDEBAR =================
+        # The sidebar on the left side used for navigation menus
         self.sidebar = tb.Frame(
             self.main_frame,
             width=220,
             bootstyle="dark"
         )
-
         self.sidebar.pack(side="left", fill="y")
 
+        # Refetch settings to get logo details
         settings = SettingsService.get_settings()
-
         gym_name = settings[1]
-
         logo_path = settings[2]
 
+
+
         # ================= LOGO =================
-
+        # If a custom logo exists, load, resize, and display it at the top of the sidebar
         if logo_path:
-
             image = Image.open(logo_path)
-
             image = image.resize((100, 100))
-
             self.logo_image = ImageTk.PhotoImage(image)
-
             tb.Label(
                 self.sidebar,
                 image=self.logo_image
             ).pack(pady=10)
 
-        # GYM NAME Title
+
+
+        # ================= GYM NAME TITLE =================
+        # Display the gym name prominently below the logo
         tb.Label(
             self.sidebar,
             text=gym_name,
             font=("Arial", 20, "bold")
         ).pack(pady=20)
+
+
+
         # ================= SIDEBAR BUTTONS =================
         
-        # ======================================================
         # ROLE BASED SIDEBAR
-        # ======================================================
-
-        if Session.current_role == "Admin":
-
+        if Session.current_role == "Admin": # if the role is admin then show all the menu items
             menu_items = [
-
                 ("Dashboard", self.open_dashboard),
-
                 ("Members", self.open_members),
-
                 ("Attendance", self.open_attendance),
-
                 ("Payments", self.open_payments),
-
                 ("Trainers", self.open_trainers),
-
                 ("Membership Plans", self.open_membership_plans),
-
                 ("Workout Plans", self.open_workouts),
-
                 ("Diet Plans", self.open_diets),
-
                 ("Reports", self.open_reports),
-
+                ("AI Assistant", self.open_chatbot),
                 ("Settings", self.open_settings)
             ]
-
-        elif Session.current_role == "Receptionist":
-
+        elif Session.current_role == "Receptionist": # if the role is receptionist then show only limited menu items
             menu_items = [
-
                 ("Dashboard", self.open_dashboard),
-
                 ("Members", self.open_members),
-
                 ("Attendance", self.open_attendance),
-
                 ("Payments", self.open_payments)
             ]
-
-        elif Session.current_role == "Trainer":
-
+        elif Session.current_role == "Trainer": # if the role is trainer then show only limited menu items
             menu_items = [
-
                 ("Dashboard", self.open_dashboard),
-
                 ("Attendance", self.open_attendance),
-
                 ("Workout Plans", self.open_workouts),
-
                 ("Diet Plans", self.open_diets)
             ]
-
         else:
+            menu_items = [] # if the role is neither admin, receptionist, nor trainer then show no menu items
 
-            menu_items = []
 
-
-        # ======================================================
         # CREATE SIDEBAR BUTTONS
-        # ======================================================
-
         for text, command in menu_items:
-
             tb.Button(
                 self.sidebar,
                 text=text,
@@ -147,7 +120,8 @@ class DashboardUI:
                 command=command
             ).pack(pady=10)
         
-        # LOGOUT BUTTON
+
+        # ================= LOGOUT BUTTON =================
         tb.Button(
             self.sidebar,
             text="Logout",
@@ -155,72 +129,70 @@ class DashboardUI:
             width=20,
             command=self.logout
         ).pack(side="bottom", pady=20)
+    
 
-        #  CONTENT AREA 
-
+        # ================= CONTENT AREA =================
+       
         self.content = tb.Frame(
             self.main_frame,
             padding=20
         )
-
         self.content.pack(side="right", fill="both", expand=True)
         
+        # Load the default dashboard view upon initialization
         self.open_dashboard()
 
-        # CHECK MEMBERSHIP NOTIFICATIONS
+        # ================= CHECK MEMBERSHIP NOTIFICATIONS =================
+    
+        NotificationService.check_membership_notifications() # Trigger any pending background notifications
 
-        NotificationService.check_membership_notifications()
 
 
+    # HELPER FUNCTION TO CREATE SUMMARY CARDS
     def create_card(self, parent, title, value, row, column):
-
         card = tb.Frame(
             parent,
             padding=20,
             bootstyle="secondary"
         )
-
         card.grid(
             row=row,
             column=column,
             padx=20,
             pady=20
         )
-
         tb.Label(
             card,
             text=title,
             font=("Arial", 14)
         ).pack()
-
         tb.Label(
             card,
             text=value,
             font=("Arial", 24, "bold")
         ).pack(pady=10)
 
-    def open_members(self):
+    # ======================================================
+    # NAVIGATION METHODS
+    # These methods destroy the current widgets in the content area 
+    # and instantiate the new UI classes requested by the user.
+    # ======================================================
 
+    def open_members(self):
         for widget in self.content.winfo_children():
             widget.destroy()
-
         MemberUI(self.content)
         
     def open_trainers(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         TrainerUI(self.content)
-
     
-    # OPEN DASHBOARD
 
+    # OPEN DASHBOARD (HOME SCREEN)
+    
     def open_dashboard(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
 
         tb.Label(
@@ -229,14 +201,11 @@ class DashboardUI:
             font=("Arial", 28, "bold")
         ).pack(anchor="w", pady=10)
 
+        # Frame to hold the grid of summary cards
         cards_frame = tb.Frame(self.content)
-
         cards_frame.pack(fill="x", pady=20)
 
-
-    
         # TOTAL MEMBERS
-
         self.create_card(
             cards_frame,
             "Total Members",
@@ -246,7 +215,6 @@ class DashboardUI:
         )
 
         # ACTIVE MEMBERS 
-
         self.create_card(
             cards_frame,
             "Active Members",
@@ -255,8 +223,7 @@ class DashboardUI:
             1
         )
 
-        # REVENUE
-
+        # TODAY'S REVENUE
         self.create_card(
             cards_frame,
             "Today's Revenue",
@@ -265,8 +232,7 @@ class DashboardUI:
             0
         )
 
-        # ATTENDANCE
-
+        # TODAY'S ATTENDANCE
         self.create_card(
             cards_frame,
             "Today's Attendance",
@@ -275,6 +241,7 @@ class DashboardUI:
             1
         )
 
+        # NEW MEMBERS TODAY
         self.create_card(
             cards_frame,
             "Today New Members",
@@ -283,6 +250,7 @@ class DashboardUI:
             0
         )
 
+        # MEMBERSHIPS EXPIRING TODAY
         self.create_card(
             cards_frame,
             "Expiring Today",
@@ -290,6 +258,8 @@ class DashboardUI:
             2,
             1
         )
+        
+        # MEMBERS WITH PENDING PAYMENTS
         self.create_card(
             cards_frame,
             "Pending Payments",
@@ -298,6 +268,7 @@ class DashboardUI:
             0
         )
 
+        # PAYMENTS RECEIVED TODAY
         self.create_card(
             cards_frame,
             "Today Payments",
@@ -306,16 +277,13 @@ class DashboardUI:
             1
         )
 
-        # BIRTHDAY MEMBERS
-
+        # ================= BIRTHDAY MEMBERS =================
+        
         birthdays = (
             DailyUpdateService.get_birthday_members()
         )
-
         birthday_text = "No Birthdays"
-
         if birthdays:
-
             birthday_text = "\n".join(
                 [
                     member[0]
@@ -330,7 +298,8 @@ class DashboardUI:
             0,
             2
         )
-        # Expired Members         
+        
+        # EXPIRED MEMBERS
         self.create_card(
             cards_frame,
             "Expired Members",
@@ -339,6 +308,7 @@ class DashboardUI:
             2
         )
         
+        # REVENUE FOR THE CURRENT MONTH
         self.create_card(
             cards_frame,
             "Current Month Revenue",
@@ -347,80 +317,75 @@ class DashboardUI:
             2
         )
         
-    
-    def logout(self):
 
+    # LOGOUT METHOD
+
+    def logout(self):
         answer = messagebox.askyesno(
             "Logout",
             "Do you want to logout?"
         )
-
         if answer:
             self.root.destroy()
 
+
+    
+    # Attendance screen
     def open_attendance(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         AttendanceUI(self.content)
 
-    # OPEN PAYMENTS
+
+    # Payments screen
 
     def open_payments(self):
-
         for widget in self.content.winfo_children():
             widget.destroy()
-
         PaymentUI(self.content)
 
-    # OPEN MEMBERSHIP PLANS
+
+    # Membership plans screen
 
     def open_membership_plans(self):
-
         for widget in self.content.winfo_children():
             widget.destroy()
-
         MembershipPlanUI(self.content)
 
-
-    # OPEN WORKOUTS
+    # Workout screen
 
     def open_workouts(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         WorkoutUI(self.content)
 
 
-    # OPEN DIETS
+    # Diet screen
 
     def open_diets(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         DietUI(self.content)
 
+    # Reports screen
 
     def open_reports(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         ReportUI(self.content)
 
+    # Settings screen
+
     def open_settings(self):
-
         for widget in self.content.winfo_children():
-
             widget.destroy()
-
         from UI.settings_ui import SettingsUI
-
         SettingsUI(self.content)
+
+    # Chatbot screen
+    
+    def open_chatbot(self):
+        for widget in self.content.winfo_children():
+            widget.destroy()
+        from UI.chatbot_ui import ChatbotUI
+        ChatbotUI(self.content)

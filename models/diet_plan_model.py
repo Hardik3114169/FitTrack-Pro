@@ -1,5 +1,4 @@
 class DietPlan:
-    """Encapsulates the details of a diet plan."""
 
     def __init__(
 

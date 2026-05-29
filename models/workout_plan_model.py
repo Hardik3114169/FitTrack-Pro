@@ -1,5 +1,4 @@
 class WorkoutPlan:
-    """Represents a workout plan with a set of exercises."""
 
     def __init__(
 

@@ -2,12 +2,12 @@ from database.db import get_connection
 
 from datetime import datetime
 
-#function for attendance tracking and daily attendance summaries
 class AttendanceService:
+   
     
-
     @staticmethod
     def mark_checkin(member_id):
+        
 
         conn = get_connection()
 
@@ -38,9 +38,11 @@ class AttendanceService:
 
         conn.close()
 
+
+    # Updates the check-out time for a specific attendance record.
     @staticmethod
     def mark_checkout(attendance_id):
-
+        
         conn = get_connection()
 
         cursor = conn.cursor()
@@ -65,8 +67,11 @@ class AttendanceService:
 
         conn.close()
 
+
+    # Retrieves all check-in/check-out records for today.
     @staticmethod
     def get_today_attendance():
+        
 
         conn = get_connection()
 
@@ -103,12 +108,10 @@ class AttendanceService:
         return rows
 
 
-    # ======================================================
-    # TODAY ATTENDANCE COUNT
-    # ======================================================
-
+    # Counts the total number of members who checked in today
     @staticmethod
     def get_today_attendance_count():
+
 
         conn = get_connection()
 

@@ -1,14 +1,14 @@
 from database.db import get_connection
 
 
-class AuthService:
 
-    # ======================================================
-    # LOGIN
-    # ======================================================
+# Authenticates a user using username and password.
+
+class AuthService:
 
     @staticmethod
     def login(username, password):
+       
 
         conn = get_connection()
 
@@ -35,7 +35,7 @@ class AuthService:
             )
         )
 
-        user = cursor.fetchone()
+        user = cursor.fetchone() 
 
         conn.close()
 

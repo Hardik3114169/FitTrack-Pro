@@ -9,4 +9,5 @@ app.geometry("1000x600")
 # Start the login screen first, then hand control over to the dashboard
 LoginUI(app)
 
+# Run the application
 app.mainloop()

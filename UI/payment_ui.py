@@ -9,7 +9,6 @@ from services.receipt_service import ReceiptService
 
 
 class PaymentUI:
-    """UI panel displaying payment history and revenue totals."""
 
     def __init__(self, root):
 
@@ -35,11 +34,11 @@ class PaymentUI:
 
         # ================= REVENUE =================
 
-        total = PaymentService.get_total_revenue()
+        total = PaymentService.get_total_revenue() 
 
         self.revenue_label = tb.Label(
             self.frame,
-            text=f"Total Revenue: ₹{total}",
+            text=f"Total: ₹{total}",
             font=("Arial", 16, "bold")
         )
 
@@ -145,9 +144,9 @@ class PaymentUI:
 
         self.load_payments()
 
-    # ======================================================
+    
     # LOAD PAYMENTS
-    # ======================================================
+    
 
     def load_payments(self):
 
@@ -168,12 +167,12 @@ class PaymentUI:
         total = PaymentService.get_total_revenue()
 
         self.revenue_label.config(
-            text=f"Total Revenue: ₹{total}"
+            text=f"Total : ₹{total}"
         )
 
-    # ======================================================
+    
     # SEARCH PAYMENT
-    # ======================================================
+    
 
     def search_payment(self):
 
@@ -201,9 +200,9 @@ class PaymentUI:
                 values=row
             )
             
-    # ======================================================
+    
     # SELECT PAYMENT
-    # ======================================================
+    
 
     def select_payment(self, event):
 
@@ -216,9 +215,9 @@ class PaymentUI:
 
         self.selected_payment = values
             
-    # ======================================================
+    
     # PRINT RECEIPT
-    # ======================================================
+    
 
     def print_receipt(self):
 

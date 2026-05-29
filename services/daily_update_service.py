@@ -1,15 +1,11 @@
 from database.db import get_connection
 
-# function for quick dashboard metrics and day-to-day summaries and actions
 class DailyUpdateService:
-    """."""
 
-    # ======================================================
-    # TODAY NEW MEMBERS
-    # ======================================================
-
+    # Total number of memebr, registered today
     @staticmethod
     def get_today_new_members():
+        
 
         conn = get_connection()
 
@@ -31,12 +27,10 @@ class DailyUpdateService:
 
         return total
 
-    # ======================================================
-    # TODAY ATTENDANCE
-    # ======================================================
-
+    # Total number of memebr, present today
     @staticmethod
     def get_today_attendance():
+
 
         conn = get_connection()
 
@@ -58,10 +52,7 @@ class DailyUpdateService:
 
         return total
 
-    # ======================================================
-    # TODAY PAYMENTS
-    # ======================================================
-
+    # Total amount of money, received today
     @staticmethod
     def get_today_payments():
 
@@ -85,12 +76,10 @@ class DailyUpdateService:
 
         return total
 
-    
-    # EXPIRING MEMBERSHIPS TODAY
-    
-
+    # Total number of memebr, whose memebrship expires today
     @staticmethod
     def get_expiring_today():
+        
 
         conn = get_connection()
 
@@ -112,9 +101,7 @@ class DailyUpdateService:
 
         return total
 
-    
-    # BIRTHDAY MEMBERS
-    
+    # Total number of memebr, having birthday today
     @staticmethod
     def get_birthday_members():
 
@@ -148,9 +135,7 @@ class DailyUpdateService:
 
         return rows
 
-    
-    # PENDING PAYMENTS
-    
+    # Total number of memebr, who have pending payments
     @staticmethod
     def get_pending_payments():
 
@@ -174,10 +159,7 @@ class DailyUpdateService:
 
         return total
     
-    # ======================================================
-    # EXPIRED MEMBERS
-    # ======================================================
-
+    # Total number of memebr, whose memebrship expired
     @staticmethod
     def get_expired_members():
 
@@ -201,11 +183,7 @@ class DailyUpdateService:
 
         return total
     
-    
-    # ======================================================
-    # MONTHLY REVENUE
-    # ======================================================
-
+    # Total amount of money, received this month
     @staticmethod
     def get_monthly_revenue():
 

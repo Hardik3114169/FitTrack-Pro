@@ -1,5 +1,0 @@
-for admin: ('admin', 'admin123', 'Admin'),
-
-for receptionist: ('reception', 'recep123', 'Receptionist'),
-
-for trainer: ('trainer1', 'trainer123', 'Trainer');

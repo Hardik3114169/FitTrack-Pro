@@ -6,10 +6,9 @@ from datetime import datetime
 class PaymentService:
     """Service for recording payments and calculating revenue summaries."""
 
-    # ======================================================
+    
     # ADD PAYMENT
-    # ======================================================
-
+    
     @staticmethod
     def add_payment(payment):
 
@@ -52,10 +51,9 @@ class PaymentService:
 
         conn.close()
 
-    # ======================================================
+    
     # GET ALL PAYMENTS
-    # ======================================================
-
+    
     @staticmethod
     def get_all_payments():
 
@@ -91,10 +89,9 @@ class PaymentService:
 
         return rows
 
-    # ======================================================
+    
     # TOTAL REVENUE
-    # ======================================================
-
+    
     @staticmethod
     def get_total_revenue():
 

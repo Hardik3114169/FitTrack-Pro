@@ -11,11 +11,14 @@ from datetime import datetime, timedelta
 from models.payment_model import Payment
 from services.membership_plan_service import MembershipPlanService
 from services.payment_service import PaymentService
+import os
+import shutil
+import time
 
 
 
 class MemberUI:
-    """UI for managing gym members, including add, update, delete, and search."""
+    
 
     def __init__(self, root):
 
@@ -106,8 +109,7 @@ class MemberUI:
             self.entries[label] = entry
 
             # ================= DATE OF BIRTH =================
-
-            tb.Label(
+        tb.Label(
                 self.frame,
                 text="Date of Birth"
             ).grid(
@@ -118,19 +120,19 @@ class MemberUI:
                 sticky="w"
             )
 
-            self.dob_entry = DateEntry(
+        self.dob_entry = DateEntry(
                 self.frame,
                 width=23
             )
 
-            self.dob_entry.grid(
+        self.dob_entry.grid(
                 row=6,
                 column=1,
                 padx=(0, 20),
                 pady=6,
                 sticky="ew"
             )
-
+            
         # ================= BMI =================
 
         tb.Label(
@@ -481,8 +483,8 @@ class MemberUI:
         self.search_entry = tb.Entry(
             search_frame,
             width=25
-        )
-        self.search_entry.pack(side="left", padx=10, fill="x", expand=True)
+        ) 
+        self.search_entry.pack(side="left", padx=10, fill="x", expand=True)  # search bar
 
         tb.Button(
             search_frame,
@@ -581,10 +583,9 @@ class MemberUI:
 
         self.load_members()
 
-    # ======================================================
+   
     # BMI CALCULATION
-    # ======================================================
-
+    
     def calculate_bmi(self, event=None):
 
         try:
@@ -611,10 +612,9 @@ class MemberUI:
                 text="0.00"
             )
 
-    # ======================================================
+    
     # CALCULATE EXPIRY DATE
-    # ======================================================
-
+    
     def calculate_expiry_date(self, event=None):
 
         try:
@@ -650,13 +650,12 @@ class MemberUI:
         except:
             pass
 
-    # ======================================================
+    
     # UPLOAD PHOTO
-    # ======================================================
-
+    
     def upload_photo(self):
 
-        filepath = filedialog.askopenfilename(
+        filepath = filedialog.askopenfilename(   
             filetypes=[
                 ("Image Files", "*.png *.jpg *.jpeg")
             ]
@@ -664,18 +663,73 @@ class MemberUI:
 
         if filepath:
 
-            self.photo_path = filepath
+            member_name = self.entries["Name"].get().strip() # get member name from entry
+
+            if not member_name: 
+
+                messagebox.showwarning(    
+                    "Warning",                
+                    "Enter member name first"
+                )
+
+                return
+
+            os.makedirs(
+                "member_photos",    # folder for storing member photos  
+                exist_ok=True
+            )
+
+            # Clean name
+            member_name = (
+                member_name
+                .replace(" ", "_")
+                .replace("/", "_")
+                .replace("\\", "_")
+            )
+
+            # Use phone number also
+            phone = self.entries["Phone"].get().strip()
+
+            if not phone:
+
+                messagebox.showwarning(
+                    "Warning",
+                    "Enter phone number first"
+                )
+
+                return
+
+            extension = os.path.splitext(filepath)[1]      # extract the extension from the file
+
+            filename = (
+                f"{member_name}_{phone}{extension}"      # create filename  
+            )
+
+            destination = os.path.join(
+                "member_photos",
+                filename
+            )
+
+            shutil.copy(          # copy the file to the destination
+                filepath,
+                destination
+            )
+
+            self.photo_path = destination     # store photo path
 
             messagebox.showinfo(
                 "Success",
                 "Photo Uploaded Successfully"
             )
-
-    # ======================================================
+    
     # ADD MEMBER
-    # ======================================================
-
+    
     def add_member(self):
+        """
+        Validates input fields, creates a new Member object, and saves it to the database.
+        Also calculates membership fees and generates an initial payment record.
+        Prevents duplicate entries based on phone number and email.
+        """
 
         try:
             # Check for duplicate member
@@ -731,9 +785,9 @@ class MemberUI:
                 photo_path=self.photo_path
             )
 
-            MemberService.add_member(member)
+            MemberService.add_member(member)  # Save to database
 
-            latest_member = MemberService.get_latest_member()
+            latest_member = MemberService.get_latest_member() # Get latest member
 
             # ================= PAID AMOUNT =================
 
@@ -814,12 +868,11 @@ class MemberUI:
             )
             
             
-    # ======================================================
+    
     # SELECT MEMBER
-    # ======================================================
-
+    
     def select_member(self, event):
-
+      
         selected = self.tree.focus()
 
         if not selected:
@@ -853,45 +906,41 @@ class MemberUI:
 
         self.entries["Email"].insert(0, member[5])
 
-        self.entries["Address"].insert(0, member[6])
+        self.dob_entry.set_date(member[6])
 
-        # ================= BODY DETAILS =================
-
-        self.entries["Height"].insert(0, member[7])
-
-        self.entries["Weight"].insert(0, member[8])
-
-        self.bmi_label.config(
-            text=member[9]
+        self.entries["Address"].insert(
+            0,
+            str(member[7] or "")
         )
 
-        # ================= DATES =================
+        self.entries["Height"].insert(
+            0,
+            str(member[8] or "")
+        )
 
-        self.join_date.set_date(member[10])
+        self.entries["Weight"].insert(
+            0,
+            str(member[9] or "")
+        )
 
-        self.plan_box.set(member[11])
+        self.bmi_label.config(
+            text=str(member[10] or "0.00")
+        )
 
-        self.expiry_date.set_date(member[12])
+        self.join_date.set_date(member[11])
 
-        # ================= TRAINER =================
+        self.plan_box.set(member[12])
 
-        trainer_id = member[13]
-        if trainer_id:
-            trainer_name = next((name for name, tid in self.trainer_data.items() if tid == trainer_id), "")
-            self.trainer_box.set(trainer_name)
-        else:
-            self.trainer_box.set("")
+        self.expiry_date.set_date(member[13])
 
-        # ================= MEDICAL NOTES =================
+        trainer_id = member[14]
 
         self.medical_text.insert(
             "1.0",
-            member[14]
+            str(member[15] or "")
         )
 
-        # ================= PHOTO =================
-
-        self.photo_path = member[15]
+        self.photo_path = member[16]
 
         # ================= PAYMENT DETAILS =================
 
@@ -907,10 +956,9 @@ class MemberUI:
             )
 
             self.payment_box.set(payment[1])
-    # ======================================================
+    
     # UPDATE MEMBER
-    # ======================================================
-
+    
     def update_member(self):
 
         if not self.selected_member_id:
@@ -930,6 +978,7 @@ class MemberUI:
                 gender=self.gender_box.get(),
                 phone=self.entries["Phone"].get(),
                 email=self.entries["Email"].get(),
+                date_of_birth=self.dob_entry.get_date(),
                 address=self.entries["Address"].get(),
                 height=self.entries["Height"].get(),
                 weight=self.entries["Weight"].get(),
@@ -967,10 +1016,9 @@ class MemberUI:
             )
 
 
-    # ======================================================
+    
     # LOAD MEMBERS
-    # ======================================================
-
+    
     def load_members(self):
 
         for row in self.tree.get_children():
@@ -987,10 +1035,9 @@ class MemberUI:
                 values=row
             )
 
-    # ======================================================
+    
     # DELETE MEMBER
-    # ======================================================
-
+    
     def delete_member(self):
 
         selected = self.tree.focus()
@@ -1027,11 +1074,15 @@ class MemberUI:
             self.clear_fields()
             self.load_members()
 
-    # ======================================================
+    
     # SEARCH MEMBER
-    # ======================================================
+    
 
     def search_member(self):
+        """
+        Filters the displayed members in the data table based on the
+        search keyword matching either the member's name or phone number.
+        """
 
         keyword = self.search_entry.get().lower()
 
@@ -1060,9 +1111,9 @@ class MemberUI:
                 values=row
             )
 
-    # ======================================================
+    
     # CLEAR FIELDS
-    # ======================================================
+    
 
     def clear_fields(self):
 
@@ -1080,9 +1131,9 @@ class MemberUI:
         self.selected_member_id = None
         self.photo_path = ""
 
-    # ======================================================
+    
     # LOAD TRAINERS DROPDOWN
-    # ======================================================
+    
 
     def load_trainers_dropdown(self):
 
@@ -1101,9 +1152,9 @@ class MemberUI:
         self.trainer_box["values"] = trainer_names
 
 
-    # ======================================================
+    
     # LOAD MEMBERSHIP PLANS
-    # ======================================================
+    
 
     def load_membership_plans(self):
 
@@ -1112,9 +1163,9 @@ class MemberUI:
         self.plan_box["values"] = plans
 
 
-    # ======================================================
+    
     # FETCH PLAN PRICE
-    # ======================================================
+    
 
     def fetch_plan_price(self, event):
 

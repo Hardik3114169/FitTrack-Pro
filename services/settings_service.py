@@ -3,10 +3,9 @@ from database.db import get_connection
 
 class SettingsService:
 
-    # ======================================================
+    
     # GET SETTINGS
-    # ======================================================
-
+    
     @staticmethod
     def get_settings():
 
@@ -24,10 +23,9 @@ class SettingsService:
 
         return data
 
-    # ======================================================
+    
     # UPDATE GYM NAME
-    # ======================================================
-
+    
     @staticmethod
     def update_gym_name(name):
 
@@ -50,10 +48,9 @@ class SettingsService:
 
         conn.close()
 
-    # ======================================================
+    
     # UPDATE LOGO
-    # ======================================================
-
+    
     @staticmethod
     def update_logo(path):
 
@@ -76,10 +73,9 @@ class SettingsService:
 
         conn.close()
 
-    # ======================================================
+    
     # UPDATE GST
-    # ======================================================
-
+    
     @staticmethod
     def update_gst(gst):
 
@@ -102,10 +98,9 @@ class SettingsService:
 
         conn.close()
 
-    # ======================================================
+    
     # UPDATE ADDRESS
-    # ======================================================
-
+    
     @staticmethod
     def update_address(address):
 
@@ -128,10 +123,9 @@ class SettingsService:
 
         conn.close()
 
-    # ======================================================
+    
     # UPDATE NOTIFICATION
-    # ======================================================
-
+    
     @staticmethod
     def update_notification(
         column,

@@ -8,7 +8,6 @@ from services.membership_plan_service import MembershipPlanService
 
 
 class MembershipPlanUI:
-    """Screen for creating, updating, and deleting membership plans."""
 
     def __init__(self, root):
 
@@ -153,10 +152,9 @@ class MembershipPlanUI:
 
         self.load_plans()
 
-    # ======================================================
+    
     # ADD PLAN
-    # ======================================================
-
+    
     def add_plan(self):
 
         try:
@@ -177,10 +175,9 @@ class MembershipPlanUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # LOAD PLANS
-    # ======================================================
-
+    
     def load_plans(self):
 
         for row in self.tree.get_children():
@@ -191,10 +188,9 @@ class MembershipPlanUI:
         for row in rows:
             self.tree.insert("", "end", values=row)
 
-    # ======================================================
+    
     # SELECT PLAN
-    # ======================================================
-
+    
     def select_plan(self, event):
 
         selected = self.tree.focus()
@@ -213,10 +209,9 @@ class MembershipPlanUI:
         self.price_entry.insert(0, values[3])
         self.benefits_text.insert("1.0", values[4])
 
-    # ======================================================
+    
     # UPDATE PLAN
-    # ======================================================
-
+    
     def update_plan(self):
 
         if not self.selected_plan_id:
@@ -241,10 +236,9 @@ class MembershipPlanUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # DELETE PLAN
-    # ======================================================
-
+    
     def delete_plan(self):
 
         if not self.selected_plan_id:
@@ -259,10 +253,9 @@ class MembershipPlanUI:
             self.clear_fields()
             self.load_plans()
 
-    # ======================================================
+    
     # CLEAR FIELDS
-    # ======================================================
-
+    
     def clear_fields(self):
 
         self.plan_name_entry.delete(0, "end")
@@ -271,10 +264,9 @@ class MembershipPlanUI:
         self.benefits_text.delete("1.0", "end")
         self.selected_plan_id = None
 
-    # ======================================================
+    
     # OPEN RENEWAL WINDOW
-    # ======================================================
-
+    
     def open_renewal_window(self):
 
         from UI.renew_membership_ui import RenewMembershipUI

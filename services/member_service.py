@@ -104,12 +104,23 @@ class MemberService:
 
         cursor = conn.cursor()
 
-        query = """
-            DELETE FROM members
-            WHERE member_id=%s
-        """
+        # Delete related attendance records first (foreign key constraint)
+        cursor.execute(
+            "DELETE FROM attendance WHERE member_id=%s",
+            (member_id,)
+        )
 
-        cursor.execute(query, (member_id,))
+        # Delete related payment records (foreign key constraint)
+        cursor.execute(
+            "DELETE FROM payments WHERE member_id=%s",
+            (member_id,)
+        )
+
+        # Now safe to delete the member
+        cursor.execute(
+            "DELETE FROM members WHERE member_id=%s",
+            (member_id,)
+        )
 
         conn.commit()
 
@@ -264,10 +275,9 @@ class MemberService:
         return member
 
 
-    # ======================================================
+    
     # TOTAL MEMBERS
-    # ======================================================
-
+    
     @staticmethod
     def get_total_members():
 
@@ -289,10 +299,9 @@ class MemberService:
         return total
 
 
-    # ======================================================
+    
     # ACTIVE MEMBERS
-    # ======================================================
-
+    
     @staticmethod
     def get_active_members():
 
@@ -315,9 +324,8 @@ class MemberService:
         return total
 
 
-    # ======================================================
+    
 # EXPIRING MEMBERS
-# ======================================================
 
     @staticmethod
     def get_expiring_members():
@@ -350,10 +358,9 @@ class MemberService:
         return rows
 
 
-    # ======================================================
+    
     # RENEW MEMBERSHIP
-    # ======================================================
-
+    
     @staticmethod
     def renew_membership(
 

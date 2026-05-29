@@ -13,11 +13,10 @@ from models.payment_model import Payment
 
 
 class RenewMembershipUI:
-    """Popup window to renew memberships and record renewal payments."""
 
     def __init__(self, root):
-
-        self.window = tb.Toplevel(root)
+        
+        self.window = tb.Toplevel(root) # Toplevel window is a pop-up window that appears on top of the main window
 
         self.window.title(
             "Membership Renewal Center"
@@ -27,22 +26,20 @@ class RenewMembershipUI:
             "1100x600"
         )
 
-        self.selected_member_id = None
+        self.selected_member_id = None  # Variable to store the selected member ID
 
-        # ======================================================
+        
         # TITLE
-        # ======================================================
-
+        
         tb.Label(
             self.window,
             text="Membership Renewal Center",
             font=("Arial", 24, "bold")
         ).pack(pady=20)
 
-        # ======================================================
+        
         # TOP FRAME
-        # ======================================================
-
+        
         top_frame = tb.Frame(self.window)
 
         top_frame.pack(
@@ -139,9 +136,9 @@ class RenewMembershipUI:
             padx=20
         )
 
-        # ======================================================
+        
         # TREEVIEW
-        # ======================================================
+        
 
         columns = (
             "Member ID",
@@ -185,20 +182,18 @@ class RenewMembershipUI:
 
         self.load_expiring_members()
 
-    # ======================================================
+    
     # LOAD PLANS
-    # ======================================================
-
+    
     def load_plans(self):
 
         plans = MembershipPlanService.get_plan_names()
 
         self.plan_box["values"] = plans
 
-    # ======================================================
+    
     # LOAD EXPIRING MEMBERS
-    # ======================================================
-
+    
     def load_expiring_members(self):
 
         for row in self.tree.get_children():
@@ -234,10 +229,9 @@ class RenewMembershipUI:
                 values=values
             )
 
-    # ======================================================
+    
     # SELECT MEMBER
-    # ======================================================
-
+    
     def select_member(self, event):
 
         selected = self.tree.focus()
@@ -252,10 +246,9 @@ class RenewMembershipUI:
 
         self.selected_member_id = values[0]
 
-    # ======================================================
+    
     # RENEW MEMBERSHIP
-    # ======================================================
-
+    
     def renew_membership(self):
 
         if not self.selected_member_id:
@@ -356,7 +349,7 @@ class RenewMembershipUI:
                 "Membership Renewed Successfully"
             )
 
-            self.load_expiring_members()
+            self.load_expiring_members()  
 
         except Exception as e:
 

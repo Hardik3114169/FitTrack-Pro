@@ -17,10 +17,9 @@ from datetime import datetime
 
 class ReceiptService:
 
-    # ======================================================
+    
     # GENERATE RECEIPT PDF
-    # ======================================================
-
+    
     @staticmethod
     def generate_receipt(payment_data):
 
@@ -60,10 +59,9 @@ class ReceiptService:
         elements = []
 
 
-        # ======================================================
+        
         # LOGO
-        # ======================================================
-
+        
         if logo_path:
 
             logo = Image(
@@ -78,10 +76,9 @@ class ReceiptService:
                 Spacer(1, 20)
             )
 
-        # ======================================================
+        
         # TITLE
-        # ======================================================
-
+        
         title = Paragraph(
             f"<b>{gym_name} Receipt</b>",
             styles['Title']
@@ -93,10 +90,9 @@ class ReceiptService:
             Spacer(1, 20)
         )
 
-        # ======================================================
+        
         # RECEIPT DETAILS
-        # ======================================================
-
+        
         details = [
 
             f"<b>Invoice Number:</b> {invoice_number}",
@@ -131,10 +127,9 @@ class ReceiptService:
                 Spacer(1, 12)
             )
 
-        # ======================================================
+        
         # FOOTER
-        # ======================================================
-
+        
         footer = Paragraph(
             "<b>Thank You For Choosing FitTrack Pro</b>",
             styles['Heading2']
@@ -142,10 +137,9 @@ class ReceiptService:
 
         elements.append(footer)
 
-        # ======================================================
+        
         # BUILD PDF
-        # ======================================================
-
+        
         pdf.build(elements)
 
         return filename

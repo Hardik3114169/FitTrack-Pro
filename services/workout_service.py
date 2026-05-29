@@ -2,12 +2,9 @@ from database.db import get_connection
 
 
 class WorkoutService:
-    """Service module for workout plan CRUD operations."""
-
-    # ======================================================
+    
     # ADD WORKOUT
-    # ======================================================
-
+    
     @staticmethod
     def add_workout(workout):
 
@@ -40,10 +37,9 @@ class WorkoutService:
 
         conn.close()
 
-    # ======================================================
+    
     # GET ALL WORKOUTS
-    # ======================================================
-
+    
     @staticmethod
     def get_all_workouts():
 
@@ -72,10 +68,9 @@ class WorkoutService:
 
         return rows
 
-    # ======================================================
+    
     # UPDATE WORKOUT
-    # ======================================================
-
+    
     @staticmethod
     def update_workout(workout_id, workout):
 
@@ -104,10 +99,9 @@ class WorkoutService:
         conn.commit()
         conn.close()
 
-    # ======================================================
+    
     # DELETE WORKOUT
-    # ======================================================
-
+    
     @staticmethod
     def delete_workout(workout_id):
 

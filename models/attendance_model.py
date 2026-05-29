@@ -1,5 +1,5 @@
 class Attendance:
-    """Represents a member attendance record for one day."""
+
 
     def __init__(
 

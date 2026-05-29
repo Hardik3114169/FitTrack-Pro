@@ -1,5 +1,4 @@
 class Payment:
-    """Represents a payment entry for a member."""
 
     def __init__(
 

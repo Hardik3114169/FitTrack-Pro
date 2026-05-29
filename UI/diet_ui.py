@@ -148,9 +148,9 @@ class DietUI:
 
         self.load_diets()
 
-    # ======================================================
+    
     # ADD DIET
-    # ======================================================
+    
 
     def add_diet(self):
 
@@ -172,9 +172,9 @@ class DietUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # LOAD DIETS
-    # ======================================================
+    
 
     def load_diets(self):
 
@@ -186,9 +186,9 @@ class DietUI:
         for row in rows:
             self.tree.insert("", "end", values=row)
 
-    # ======================================================
+    
     # SELECT DIET
-    # ======================================================
+    
 
     def select_diet(self, event):
 
@@ -208,9 +208,9 @@ class DietUI:
         self.goal_box.set(values[3])
         self.meal_text.insert("1.0", values[4])
 
-    # ======================================================
+    
     # UPDATE DIET
-    # ======================================================
+    
 
     def update_diet(self):
 
@@ -236,9 +236,9 @@ class DietUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # DELETE DIET
-    # ======================================================
+   
 
     def delete_diet(self):
 
@@ -254,9 +254,9 @@ class DietUI:
             self.clear_fields()
             self.load_diets()
 
-    # ======================================================
+    
     # CLEAR FIELDS
-    # ======================================================
+    
 
     def clear_fields(self):
 

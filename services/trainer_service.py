@@ -1,8 +1,6 @@
 from database.db import get_connection
 
-
 class TrainerService:
-    """Service layer for trainer records and trainer lookup."""
 
     @staticmethod
     def add_trainer(trainer):
@@ -38,6 +36,7 @@ class TrainerService:
 
         conn.close()
 
+    # get all trainers
     @staticmethod
     def get_all_trainers():
 
@@ -65,6 +64,7 @@ class TrainerService:
 
         return rows
 
+    # delete trainer
     @staticmethod
     def delete_trainer(trainer_id):
 
@@ -86,6 +86,7 @@ class TrainerService:
 
         conn.close()
 
+    # update trainer
     @staticmethod
     def update_trainer(trainer_id, trainer):
 
@@ -121,6 +122,7 @@ class TrainerService:
 
         conn.close()
 
+    # dropdown trainer list
     @staticmethod
     def get_trainers_for_dropdown():
 

@@ -1,5 +1,4 @@
 class Trainer:
-    """Data structure for trainer information."""
 
     def __init__(
         self,

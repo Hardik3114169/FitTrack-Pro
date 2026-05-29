@@ -1,5 +1,4 @@
 class MembershipPlan:
-    """Represents a membership package offered by the gym."""
 
     def __init__(
 

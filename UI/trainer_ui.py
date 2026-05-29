@@ -252,10 +252,9 @@ class TrainerUI:
 
         self.load_trainers()
 
-    # ======================================================
+    
     # ADD TRAINER
-    # ======================================================
-
+    
     def add_trainer(self):
 
         try:
@@ -316,10 +315,9 @@ class TrainerUI:
                 str(e)
             )
 
-    # ======================================================
+    
     # LOAD TRAINERS
-    # ======================================================
-
+    
     def load_trainers(self):
 
         for row in self.tree.get_children():
@@ -336,10 +334,9 @@ class TrainerUI:
                 values=row
             )
 
-    # ======================================================
+    
     # SELECT TRAINER
-    # ======================================================
-
+    
     def select_trainer(self, event):
 
         selected = self.tree.focus()
@@ -376,10 +373,9 @@ class TrainerUI:
             "Salary"
         ].insert(0, values[5])
 
-    # ======================================================
+    
     # UPDATE TRAINER
-    # ======================================================
-
+    
     def update_trainer(self):
 
         if not self.selected_trainer_id:
@@ -437,10 +433,9 @@ class TrainerUI:
                 str(e)
             )
 
-    # ======================================================
+    
     # DELETE TRAINER
-    # ======================================================
-
+    
     def delete_trainer(self):
 
         selected = self.tree.focus()
@@ -479,10 +474,9 @@ class TrainerUI:
 
             self.load_trainers()
 
-    # ======================================================
+    
     # SEARCH TRAINER
-    # ======================================================
-
+    
     def search_trainer(self):
 
         keyword = self.search_entry.get().lower()
@@ -512,10 +506,9 @@ class TrainerUI:
                 values=row
             )
 
-    # ======================================================
+    
     # CLEAR FIELDS
-    # ======================================================
-
+    
     def clear_fields(self):
 
         for entry in self.entries.values():

@@ -3,10 +3,9 @@ from database.db import get_connection
 
 class ReportService:
 
-    # ======================================================
+    
     # DAILY REPORT
-    # ======================================================
-
+    
     @staticmethod
     def get_daily_report():
 
@@ -33,10 +32,9 @@ class ReportService:
 
         return rows
 
-    # ======================================================
+    
     # MONTHLY REVENUE REPORT
-    # ======================================================
-
+    
     @staticmethod
     def get_monthly_revenue_report():
 
@@ -66,10 +64,9 @@ class ReportService:
 
         return rows
 
-    # ======================================================
+    
     # ATTENDANCE REPORT
-    # ======================================================
-
+    
     @staticmethod
     def get_attendance_report():
 
@@ -103,10 +100,9 @@ class ReportService:
 
         return rows
 
-    # ======================================================
+    
     # EXPIRY REPORT
-    # ======================================================
-
+    
     @staticmethod
     def get_expiry_report():
 
@@ -133,10 +129,9 @@ class ReportService:
 
         return rows
 
-    # ======================================================
+    
     # PAYMENT REPORT
-    # ======================================================
-
+    
     @staticmethod
     def get_payment_report():
 

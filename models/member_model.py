@@ -1,5 +1,4 @@
 class Member:
-    """Simple data holder for member records."""
 
     def __init__(
         self,

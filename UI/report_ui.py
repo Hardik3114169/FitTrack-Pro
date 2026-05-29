@@ -18,10 +18,9 @@ class ReportUI:
         self.frame = tb.Frame(root, padding=20)
         self.frame.pack(fill="both", expand=True)
 
-        # ======================================================
+        
         # TITLE
-        # ======================================================
-
+        
         tb.Label(
             self.frame,
             text="Reports & Analytics",
@@ -32,10 +31,9 @@ class ReportUI:
             fill="x", pady=(0, 15)
         )
 
-        # ======================================================
+        
         # REPORT TYPE BUTTONS
-        # ======================================================
-
+        
         btn_outer = tb.Frame(self.frame)
         btn_outer.pack(fill="x", pady=(0, 8))
 
@@ -61,10 +59,9 @@ class ReportUI:
                 command=command
             ).pack(side="left", padx=4)
 
-        # ======================================================
+        
         # EXPORT BUTTONS
-        # ======================================================
-
+        
         export_outer = tb.Frame(self.frame)
         export_outer.pack(fill="x", pady=(0, 12))
 
@@ -95,10 +92,9 @@ class ReportUI:
             command=self.export_pdf
         ).pack(side="left", padx=4)
 
-        # ======================================================
+        
         # STATUS BAR
-        # ======================================================
-
+        
         self.status_label = tb.Label(
             self.frame,
             text="No report loaded — select a report type above.",
@@ -107,10 +103,9 @@ class ReportUI:
         )
         self.status_label.pack(anchor="w", pady=(0, 6))
 
-        # ======================================================
+        
         # TREEVIEW + SCROLLBAR
-        # ======================================================
-
+        
         tree_frame = tb.Frame(self.frame)
         tree_frame.pack(fill="both", expand=True)
 
@@ -140,16 +135,14 @@ class ReportUI:
         self.tree.configure(xscrollcommand=h_scroll.set)
         h_scroll.grid(row=1, column=0, sticky="ew")
 
-        # ======================================================
+        
         # AUTO-LOAD DAILY REPORT
-        # ======================================================
-
+        
         self.load_daily()
 
-    # ======================================================
+    
     # LOAD REPORT (GENERIC)
-    # ======================================================
-
+    
     def load_report(self, data, columns, title="Report"):
 
         self.report_data = data
@@ -175,10 +168,9 @@ class ReportUI:
             bootstyle="info"
         )
 
-    # ======================================================
+    
     # REPORT LOADERS
-    # ======================================================
-
+    
     def load_daily(self):
         data = ReportService.get_daily_report()
         self.load_report(data, ["Name", "Plan", "Join Date"], "Daily Report")
@@ -208,10 +200,9 @@ class ReportUI:
         )
         self.report_name = "payment_report"
 
-    # ======================================================
+    
     # EXPORTS
-    # ======================================================
-
+    
     def export_csv(self):
         if not self.report_data:
             messagebox.showwarning("No Data", "Load a report before exporting.")

@@ -5,8 +5,8 @@ from config import DB_CONFIG
 # This is used across the service layer to talk to the database.
 def get_connection():
     try:
-        conn = psycopg2.connect(
-            host=DB_CONFIG["host"],
+        conn = psycopg2.connect(           
+            host=DB_CONFIG["host"],         
             database=DB_CONFIG["database"],
             user=DB_CONFIG["user"],
             password=DB_CONFIG["password"],

@@ -10,10 +10,9 @@ from plyer import notification
 
 class NotificationService:
 
-    # ======================================================
+    
     # EXPIRING TODAY
-    # ======================================================
-
+    
     @staticmethod
     def get_expiring_today():
 
@@ -37,9 +36,8 @@ class NotificationService:
 
         return rows
 
-    # ======================================================
+    
     # EXPIRING IN 3 DAYS
-    # ======================================================
 
     @staticmethod
     def get_expiring_in_3_days():
@@ -64,10 +62,9 @@ class NotificationService:
 
         return rows
 
-    # ======================================================
+    
     # EXPIRING IN 7 DAYS
-    # ======================================================
-
+    
     @staticmethod
     def get_expiring_in_7_days():
 
@@ -91,10 +88,9 @@ class NotificationService:
 
         return rows
 
-    # ======================================================
+    
     # ALREADY EXPIRED
-    # ======================================================
-
+    
     @staticmethod
     def get_expired_members():
 
@@ -118,10 +114,9 @@ class NotificationService:
 
         return rows
 
-    # ======================================================
+    
     # SHOW DESKTOP POPUP
-    # ======================================================
-
+    
     @staticmethod
     def show_notification(title, message):
 
@@ -135,10 +130,9 @@ class NotificationService:
         )
 
 
-    # ======================================================
+    
     # TRAINER REMINDERS
-    # ======================================================
-
+    
     @staticmethod
     def get_trainer_reminders():
 
@@ -168,10 +162,9 @@ class NotificationService:
 
 
 
-    # ======================================================
+    
     # CHECK ALL NOTIFICATIONS
-    # ======================================================
-
+    
     @staticmethod
     def check_membership_notifications():
 
@@ -243,10 +236,9 @@ class NotificationService:
                 names
             )
 
-        # ======================================================
+        
         # PENDING PAYMENTS
-        # ======================================================
-
+        
         pending = (
             NotificationService.get_pending_payments()
         )
@@ -263,10 +255,9 @@ class NotificationService:
             )
 
 
-        # ======================================================
+        
         # BIRTHDAY MEMBERS
-        # ======================================================
-
+        
         birthdays = (
             NotificationService.get_birthday_members()
         )
@@ -283,10 +274,9 @@ class NotificationService:
             )
 
 
-        # ======================================================
+        
         # TRAINER REMINDERS
-        # ======================================================
-
+        
         trainers = (
             NotificationService.get_trainer_reminders()
         )
@@ -305,10 +295,9 @@ class NotificationService:
                 reminders
             )
 
-    # ======================================================
+    
     # PENDING PAYMENTS
-    # ======================================================
-
+    
     @staticmethod
     def get_pending_payments():
 
@@ -338,10 +327,9 @@ class NotificationService:
         return rows
 
 
-    # ======================================================
+    
     # BIRTHDAY MEMBERS
-    # ======================================================
-
+    
     @staticmethod
     def get_birthday_members():
 

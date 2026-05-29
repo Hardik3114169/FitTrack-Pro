@@ -62,10 +62,9 @@ class SettingsUI:
             self.open_notifications
         )
 
-    # ======================================================
+    
     # SETTING ROW
-    # ======================================================
-
+    
     def create_setting_row(
         self,
         text,
@@ -99,10 +98,9 @@ class SettingsUI:
             side="right"
         )
 
-    # ======================================================
+    
     # GYM NAME
-    # ======================================================
-
+    
     def open_gym_name(self):
 
         win = Toplevel()
@@ -141,10 +139,9 @@ class SettingsUI:
             command=save
         ).pack(pady=20)
 
-    # ======================================================
+    
     # LOGO
-    # ======================================================
-
+    
     def open_logo(self):
 
         path = filedialog.askopenfilename(
@@ -178,10 +175,9 @@ class SettingsUI:
             "Logo Updated"
         )
 
-    # ======================================================
+    
     # GST
-    # ======================================================
-
+    
     def open_gst(self):
 
         win = Toplevel()
@@ -220,10 +216,9 @@ class SettingsUI:
             command=save
         ).pack(pady=20)
 
-    # ======================================================
+    
     # ADDRESS
-    # ======================================================
-
+    
     def open_address(self):
 
         win = Toplevel()
@@ -266,10 +261,9 @@ class SettingsUI:
             command=save
         ).pack(pady=20)
 
-    # ======================================================
+    
     # NOTIFICATIONS
-    # ======================================================
-
+    
     def open_notifications(self):
 
         win = Toplevel()

@@ -16,10 +16,8 @@ from reportlab.lib.pagesizes import letter
 
 class ExportService:
 
-    # ======================================================
+    
     # EXPORT CSV
-    # ======================================================
-
     @staticmethod
     def export_csv(data, columns, filename):
 
@@ -42,10 +40,9 @@ class ExportService:
             index=False
         )
 
-    # ======================================================
+    
     # EXPORT EXCEL
-    # ======================================================
-
+    
     @staticmethod
     def export_excel(data, columns, filename):
 
@@ -68,16 +65,15 @@ class ExportService:
             index=False
         )
 
-    # ======================================================
+    
     # EXPORT PDF
-    # ======================================================
 
     @staticmethod
     def export_pdf(data, columns, filename):
 
         settings = SettingsService.get_settings()
 
-        gym_name = settings[1]
+        gym_name = settings[1] 
 
         logo_path = settings[2]
 

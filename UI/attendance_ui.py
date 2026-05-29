@@ -7,9 +7,13 @@ from services.member_service import MemberService
 
 from services.attendance_service import AttendanceService
 
+from services.face_service import FaceService
+
+from tkinter import messagebox
+
+
 
 class AttendanceUI:
-    """Attendance tracking screen for check-in, check-out, and daily attendance display."""
 
     def __init__(self, root):
 
@@ -132,6 +136,13 @@ class AttendanceUI:
             command=self.checkout_member
         ).pack(pady=10)
 
+        tb.Button(
+            self.frame,
+            text="Face Attendance",
+            bootstyle="success",
+            command=self.mark_face_attendance
+        ).pack(pady=10)
+
         # LOAD DATA 
 
         self.load_attendance()
@@ -243,3 +254,29 @@ class AttendanceUI:
         )
 
         self.load_attendance()
+
+    def mark_face_attendance(self):
+
+        member_name = (
+            FaceService.recognize_and_mark_attendance()
+        )
+
+        if member_name:
+
+            messagebox.showinfo(
+
+                "Attendance Marked",
+
+                f"{member_name} marked present"
+            )
+
+            self.load_attendance()
+
+        else:
+
+            messagebox.showwarning(
+
+                "Not Recognized",
+
+                "Face not matched"
+            )

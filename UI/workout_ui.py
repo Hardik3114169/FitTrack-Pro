@@ -8,7 +8,6 @@ from services.workout_service import WorkoutService
 
 
 class WorkoutUI:
-    """Workout plan management interface for the FitTrack dashboard."""
 
     def __init__(self, root):
 
@@ -148,9 +147,9 @@ class WorkoutUI:
 
         self.load_workouts()
 
-    # ======================================================
+    
     # ADD WORKOUT
-    # ======================================================
+    
 
     def add_workout(self):
 
@@ -172,9 +171,9 @@ class WorkoutUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # LOAD WORKOUTS
-    # ======================================================
+    
 
     def load_workouts(self):
 
@@ -186,9 +185,9 @@ class WorkoutUI:
         for row in rows:
             self.tree.insert("", "end", values=row)
 
-    # ======================================================
+    
     # SELECT WORKOUT
-    # ======================================================
+    
 
     def select_workout(self, event):
 
@@ -208,9 +207,9 @@ class WorkoutUI:
         self.duration_entry.insert(0, values[3])
         self.exercise_text.insert("1.0", values[4])
 
-    # ======================================================
+    
     # UPDATE WORKOUT
-    # ======================================================
+    
 
     def update_workout(self):
 
@@ -236,9 +235,9 @@ class WorkoutUI:
         except Exception as e:
             messagebox.showerror("Error", str(e))
 
-    # ======================================================
+    
     # DELETE WORKOUT
-    # ======================================================
+    
 
     def delete_workout(self):
 
@@ -254,9 +253,9 @@ class WorkoutUI:
             self.clear_fields()
             self.load_workouts()
 
-    # ======================================================
+    
     # CLEAR FIELDS
-    # ======================================================
+    
 
     def clear_fields(self):
 

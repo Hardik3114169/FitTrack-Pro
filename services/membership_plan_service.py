@@ -2,11 +2,8 @@ from database.db import get_connection
 
 
 class MembershipPlanService:
-    """Service for managing membership plans and plan details."""
-
-    # ======================================================
+  
     # ADD PLAN
-    # ======================================================
 
     @staticmethod
     def add_plan(plan):
@@ -40,10 +37,9 @@ class MembershipPlanService:
 
         conn.close()
 
-    # ======================================================
+    
     # GET ALL PLANS
-    # ======================================================
-
+    
     @staticmethod
     def get_all_plans():
 
@@ -72,10 +68,9 @@ class MembershipPlanService:
 
         return rows
 
-    # ======================================================
+    
     # UPDATE PLAN
-    # ======================================================
-
+    
     @staticmethod
     def update_plan(plan_id, plan):
 
@@ -104,10 +99,9 @@ class MembershipPlanService:
         conn.commit()
         conn.close()
 
-    # ======================================================
+    
     # DELETE PLAN
-    # ======================================================
-
+    
     @staticmethod
     def delete_plan(plan_id):
 
@@ -123,10 +117,9 @@ class MembershipPlanService:
         conn.commit()
         conn.close()
 
-    # ======================================================
+    
     # GET PLAN NAMES
-    # ======================================================
-
+    
     @staticmethod
     def get_plan_names():
 
@@ -149,10 +142,9 @@ class MembershipPlanService:
         return [row[0] for row in rows]
 
 
-    # ======================================================
+    
     # GET PLAN DETAILS
-    # ======================================================
-
+    
     @staticmethod
     def get_plan_details(plan_name):
 
