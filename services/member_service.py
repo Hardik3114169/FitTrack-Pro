@@ -1,15 +1,15 @@
 from database.db import get_connection
 
-
+# function for member operations, including CRUD and membership lifecycle
 class MemberService:
-    """Service layer for member operations, including CRUD and membership lifecycle."""
+    
 
     @staticmethod
-    def add_member(member):
+    def add_member(member):  #function for adding new member
 
-        conn = get_connection()
+        conn = get_connection() # establish database connection
 
-        cursor = conn.cursor()
+        cursor = conn.cursor() # create cursor for executing SQL queries
 
         query = """
             INSERT INTO members
@@ -19,6 +19,7 @@ class MemberService:
                 gender,
                 phone,
                 email,
+                date_of_birth,
                 address,
                 height,
                 weight,
@@ -31,20 +32,21 @@ class MemberService:
                 photo_path
             )
 
-            VALUES
+            VALUES 
             (
                 %s,%s,%s,%s,%s,
                 %s,%s,%s,%s,%s,
-                %s,%s,%s,%s,%s
+                %s,%s,%s,%s,%s,%s
             )
         """
 
-        data = (
+        data = (            # data tuple for SQL query parameters
             member.name,
             member.age,
             member.gender,
             member.phone,
             member.email,
+            member.date_of_birth,
             member.address,
             member.height,
             member.weight,
@@ -57,14 +59,15 @@ class MemberService:
             member.photo_path
         )
 
-        cursor.execute(query, data)
+        cursor.execute(query, data) # execute SQL query with parameters
 
-        conn.commit()
+        conn.commit()               # commit transaction to save changes to database
 
-        conn.close()
+        conn.close()            # close database connection
 
-    @staticmethod
-    def get_all_members():
+    
+    @staticmethod    
+    def get_all_members(): # function to retrieve all member records from database
 
         conn = get_connection()
 
@@ -80,6 +83,7 @@ class MemberService:
                 expiry_date,
                 trainer_id,
                 medical_notes,
+                date_of_birth,
                 photo_path
             FROM members
             ORDER BY member_id ASC
@@ -87,14 +91,14 @@ class MemberService:
 
         cursor.execute(query)
 
-        rows = cursor.fetchall()
+        rows = cursor.fetchall()  # fetch all rows returned by SQL query
 
         conn.close()
 
         return rows
 
     @staticmethod
-    def delete_member(member_id):
+    def delete_member(member_id):  # function to delete a member record from database based on member_id
 
         conn = get_connection()
 
@@ -111,8 +115,8 @@ class MemberService:
 
         conn.close()
 
-    @staticmethod
-    def update_member(member_id, member):
+    @staticmethod 
+    def update_member(member_id, member): # function to update member record in database based on member_id and new member data
 
         conn = get_connection()
 
@@ -127,6 +131,7 @@ class MemberService:
                 gender=%s,
                 phone=%s,
                 email=%s,
+                date_of_birth=%s,
                 address=%s,
                 height=%s,
                 weight=%s,
@@ -141,12 +146,13 @@ class MemberService:
             WHERE member_id=%s
         """
 
-        data = (
+        data = (                 #
             member.name,
             member.age,
             member.gender,
             member.phone,
             member.email,
+            member.date_of_birth,
             member.address,
             member.height,
             member.weight,
@@ -181,6 +187,7 @@ class MemberService:
                 gender,
                 phone,
                 email,
+                date_of_birth,
                 address,
                 height,
                 weight,
@@ -258,8 +265,8 @@ class MemberService:
 
 
     # ======================================================
-# TOTAL MEMBERS
-# ======================================================
+    # TOTAL MEMBERS
+    # ======================================================
 
     @staticmethod
     def get_total_members():

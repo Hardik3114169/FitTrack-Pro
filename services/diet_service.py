@@ -1,13 +1,12 @@
 from database.db import get_connection
 
-
+#Service for diet plan data access and updates
 class DietService:
-    """Service for diet plan data access and updates."""
+    
 
-    # ======================================================
+    
     # ADD DIET
-    # ======================================================
-
+    
     @staticmethod
     def add_diet(diet):
 
@@ -40,9 +39,8 @@ class DietService:
 
         conn.close()
 
-    # ======================================================
+    
     # GET ALL DIETS
-    # ======================================================
 
     @staticmethod
     def get_all_diets():
@@ -72,10 +70,9 @@ class DietService:
 
         return rows
 
-    # ======================================================
-    # UPDATE DIET
-    # ======================================================
 
+    # UPDATE DIET
+    
     @staticmethod
     def update_diet(diet_id, diet):
 
@@ -104,10 +101,9 @@ class DietService:
         conn.commit()
         conn.close()
 
-    # ======================================================
+    
     # DELETE DIET
-    # ======================================================
-
+    
     @staticmethod
     def delete_diet(diet_id):
 

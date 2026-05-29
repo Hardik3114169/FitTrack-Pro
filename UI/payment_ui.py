@@ -1,9 +1,11 @@
 # pyrefly: ignore [missing-import]
-import ttkbootstrap as tb
+import ttkbootstrap as tb # type: ignore
 
 from tkinter import ttk, messagebox
 
 from services.payment_service import PaymentService
+
+from services.receipt_service import ReceiptService
 
 
 class PaymentUI:
@@ -78,6 +80,18 @@ class PaymentUI:
             command=self.load_payments
         ).pack(side="left", padx=10)
 
+        
+        tb.Button(
+            search_frame,
+            text="Print Receipt",
+            bootstyle="info",
+            command=self.print_receipt
+        ).pack(
+            side="left",
+            padx=10
+        )
+        
+        
         # ================= TREEVIEW =================
 
         columns = (
@@ -118,6 +132,13 @@ class PaymentUI:
             fill="both",
             expand=True,
             pady=20
+        )
+        
+        # ================= SELECT PAYMENT =================
+
+        self.tree.bind(
+            "<<TreeviewSelect>>",
+            self.select_payment
         )
 
         # ================= LOAD DATA =================
@@ -179,3 +200,42 @@ class PaymentUI:
                 "end",
                 values=row
             )
+            
+    # ======================================================
+    # SELECT PAYMENT
+    # ======================================================
+
+    def select_payment(self, event):
+
+        selected = self.tree.focus()
+
+        values = self.tree.item(
+            selected,
+            "values"
+        )
+
+        self.selected_payment = values
+            
+    # ======================================================
+    # PRINT RECEIPT
+    # ======================================================
+
+    def print_receipt(self):
+
+        if not hasattr(self, "selected_payment"):
+
+            messagebox.showwarning(
+                "Warning",
+                "Select payment first"
+            )
+
+            return
+
+        filename = ReceiptService.generate_receipt(
+            self.selected_payment
+        )
+
+        messagebox.showinfo(
+            "Success",
+            f"Receipt Generated:\n{filename}"
+        )

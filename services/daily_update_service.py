@@ -1,8 +1,8 @@
 from database.db import get_connection
 
-
+# function for quick dashboard metrics and day-to-day summaries and actions
 class DailyUpdateService:
-    """Service for quick dashboard metrics and day-to-day summaries."""
+    """."""
 
     # ======================================================
     # TODAY NEW MEMBERS
@@ -85,9 +85,9 @@ class DailyUpdateService:
 
         return total
 
-    # ======================================================
+    
     # EXPIRING MEMBERSHIPS TODAY
-    # ======================================================
+    
 
     @staticmethod
     def get_expiring_today():
@@ -112,10 +112,9 @@ class DailyUpdateService:
 
         return total
 
-    # ======================================================
+    
     # BIRTHDAY MEMBERS
-    # ======================================================
-
+    
     @staticmethod
     def get_birthday_members():
 
@@ -149,10 +148,9 @@ class DailyUpdateService:
 
         return rows
 
-    # ======================================================
+    
     # PENDING PAYMENTS
-    # ======================================================
-
+    
     @staticmethod
     def get_pending_payments():
 
@@ -166,6 +164,64 @@ class DailyUpdateService:
             FROM payments
 
             WHERE pending_due > 0
+        """
+
+        cursor.execute(query)
+
+        total = cursor.fetchone()[0]
+
+        conn.close()
+
+        return total
+    
+    # ======================================================
+    # EXPIRED MEMBERS
+    # ======================================================
+
+    @staticmethod
+    def get_expired_members():
+
+        conn = get_connection()
+
+        cursor = conn.cursor()
+
+        query = """
+            SELECT COUNT(*)
+
+            FROM members
+
+            WHERE expiry_date < CURRENT_DATE
+        """
+
+        cursor.execute(query)
+
+        total = cursor.fetchone()[0]
+
+        conn.close()
+
+        return total
+    
+    
+    # ======================================================
+    # MONTHLY REVENUE
+    # ======================================================
+
+    @staticmethod
+    def get_monthly_revenue():
+
+        conn = get_connection()
+
+        cursor = conn.cursor()
+
+        query = """
+            SELECT COALESCE(SUM(amount),0)
+
+            FROM payments
+
+            WHERE
+                EXTRACT(MONTH FROM payment_date)
+                =
+                EXTRACT(MONTH FROM CURRENT_DATE)
         """
 
         cursor.execute(query)

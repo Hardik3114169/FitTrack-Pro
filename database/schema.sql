@@ -69,7 +69,7 @@ ALTER TABLE trainers
 ADD CONSTRAINT unique_trainer_contact UNIQUE(contact_number);
 
 
-CREATE TABLE IF NOT EXISTS attendance (
+CREATE TABLE attendance (
 
     attendance_id SERIAL PRIMARY KEY,
 
@@ -81,3 +81,97 @@ CREATE TABLE IF NOT EXISTS attendance (
 
     attendance_date DATE
 );
+
+CREATE TABLE IF NOT EXISTS membership_plans (
+
+    plan_id SERIAL PRIMARY KEY,
+
+    plan_name VARCHAR(100) UNIQUE NOT NULL,
+
+    duration_days INTEGER NOT NULL,
+
+    price NUMERIC(10,2) NOT NULL,
+
+    benefits TEXT
+);
+
+
+
+ALTER TABLE payments
+
+ADD COLUMN IF NOT EXISTS total_fee NUMERIC(10,2),
+
+ADD COLUMN IF NOT EXISTS pending_due NUMERIC(10,2),
+
+ADD COLUMN IF NOT EXISTS gst_amount NUMERIC(10,2),
+
+ADD COLUMN IF NOT EXISTS invoice_number VARCHAR(100);
+
+select * from attendance;
+
+select * from payments;
+
+select * from membership_plans;
+
+
+ALTER TABLE payments
+
+ADD COLUMN IF NOT EXISTS is_renewal BOOLEAN DEFAULT FALSE
+
+
+CREATE TABLE IF NOT EXISTS workout_plans (
+
+    workout_id SERIAL PRIMARY KEY,
+
+    workout_name VARCHAR(100),
+
+    goal_type VARCHAR(100),
+
+    duration VARCHAR(100),
+
+    exercises TEXT
+);
+
+
+CREATE TABLE IF NOT EXISTS diet_plans (
+
+    diet_id SERIAL PRIMARY KEY,
+
+    diet_name VARCHAR(100),
+
+    calories INTEGER,
+
+    meal_plan TEXT,
+
+    goal_type VARCHAR(100)
+);
+
+ALTER TABLE members
+
+ADD COLUMN IF NOT EXISTS workout_id INTEGER,
+
+ADD COLUMN IF NOT EXISTS diet_id INTEGER;
+
+
+ALTER TABLE members
+
+ADD COLUMN IF NOT EXISTS date_of_birth DATE;
+
+
+select * from users;
+
+
+
+INSERT INTO users
+(
+    username,
+    password,
+    role
+)
+
+VALUES
+
+('reception', 'recep123', 'Receptionist'),
+
+('trainer1', 'trainer123', 'Trainer');
+

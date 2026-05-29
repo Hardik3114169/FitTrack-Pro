@@ -8,6 +8,7 @@ class Member:
         gender,
         phone,
         email,
+        date_of_birth,
         address,
         height,
         weight,
@@ -25,6 +26,7 @@ class Member:
         self.gender = gender
         self.phone = phone
         self.email = email
+        self.date_of_birth = date_of_birth
         self.address = address
         self.height = height
         self.weight = weight

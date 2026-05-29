@@ -2,9 +2,9 @@ from database.db import get_connection
 
 from datetime import datetime
 
-
+#function for attendance tracking and daily attendance summaries
 class AttendanceService:
-    """Service for attendance tracking and daily attendance summaries."""
+    
 
     @staticmethod
     def mark_checkin(member_id):

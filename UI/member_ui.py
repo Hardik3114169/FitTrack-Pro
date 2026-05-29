@@ -71,13 +71,14 @@ class MemberUI:
             ("Phone", 3),
             ("Email", 4),
             ("Address", 5),
-            ("Height", 6),
-            ("Weight", 7),
-            ("Amount", 8)
+            ("Height", 7),
+            ("Weight", 8),
+            ("Amount", 9)
         ]
 
         for label, row in fields:
 
+            
             tb.Label(
                 self.frame,
                 text=label
@@ -103,6 +104,32 @@ class MemberUI:
             )
 
             self.entries[label] = entry
+
+            # ================= DATE OF BIRTH =================
+
+            tb.Label(
+                self.frame,
+                text="Date of Birth"
+            ).grid(
+                row=6,
+                column=0,
+                padx=(20, 10),
+                pady=6,
+                sticky="w"
+            )
+
+            self.dob_entry = DateEntry(
+                self.frame,
+                width=23
+            )
+
+            self.dob_entry.grid(
+                row=6,
+                column=1,
+                padx=(0, 20),
+                pady=6,
+                sticky="ew"
+            )
 
         # ================= BMI =================
 
@@ -679,6 +706,8 @@ class MemberUI:
                 phone=self.entries["Phone"].get(),
 
                 email=self.entries["Email"].get(),
+
+                date_of_birth=self.dob_entry.get_date(),
 
                 address=self.entries["Address"].get(),
 

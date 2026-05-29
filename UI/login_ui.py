@@ -2,12 +2,16 @@ from UI.dashboard_ui import DashboardUI
 import ttkbootstrap as tb # type: ignore
 from tkinter import messagebox
 from database.db import get_connection
+from services.auth_service import AuthService
+from utils.session import Session
+from PIL import Image
+from PIL import ImageTk
+from services.settings_service import SettingsService
 
-from UI.dashboard_ui import DashboardUI
+
 
 
 class LoginUI:
-    """Login screen for the FitTrack Pro application."""
 
     def __init__(self, root):
 
@@ -16,9 +20,26 @@ class LoginUI:
         self.frame = tb.Frame(root, padding=30)
         self.frame.pack(expand=True)
 
+        settings = SettingsService.get_settings()
+        gym_name = settings[1]
+        logo_path = settings[2]
+
+        if logo_path:
+
+            image = Image.open(logo_path)
+
+            image = image.resize((120, 120))
+
+            self.logo_image = ImageTk.PhotoImage(image)
+
+            tb.Label(
+                self.frame,
+                image=self.logo_image
+            ).pack(pady=10)
+
         tb.Label(
             self.frame,
-            text="FitTrack Pro Login",
+            text=f"{gym_name} Login",
             font=("Arial", 22, "bold")
         ).pack(pady=20)
 
@@ -42,35 +63,44 @@ class LoginUI:
             bootstyle="success",
             command=self.login
         ).pack(pady=20)
+        
+       
 
     def login(self):
 
         username = self.username_entry.get()
+
         password = self.password_entry.get()
 
-        conn = get_connection()
+        if not username or not password:
 
-        if conn:
+            messagebox.showwarning(
+                "Warning",
+                "Enter username and password"
+            )
 
-            cursor = conn.cursor()
+            return
 
-            query = """
-                SELECT * FROM users
-                WHERE username=%s AND password=%s
-            """
+        user = AuthService.login(
+            username,
+            password
+        )
 
-            cursor.execute(query, (username, password))
+        if user:
 
-            user = cursor.fetchone()
+            Session.current_user = user[0]
 
-            conn.close()
+            Session.current_role = user[1]
 
-            if user:
-                self.frame.destroy()
-                DashboardUI(self.root)  
+            messagebox.showinfo(
+                "Success",
+                f"Welcome {user[1]}"
+            )
 
-            else:
-                messagebox.showerror(
-                    "Error",
-                    "Invalid Username or Password"
-                )
+            for widget in self.root.winfo_children():
+               
+                widget.destroy()
+
+            DashboardUI(self.root)
+
+    
