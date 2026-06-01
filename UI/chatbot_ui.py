@@ -97,9 +97,12 @@ class ChatbotUI:
         self.chat_box.update()
 
         # Send question to AI and get response
-        answer = ChatbotService.ask_ai(
-            question
-        )
+        try:
+            answer = ChatbotService.ask_ai(
+                question
+            )
+        except Exception as e:
+            answer = "Error: Could not connect to local AI assistant. Please ensure Ollama is running on your machine with the tinyllama model."
 
         # Display AI response in the chat box
         self.chat_box.insert(

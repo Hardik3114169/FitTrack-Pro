@@ -131,6 +131,18 @@ class SettingsService:
         column,
         value
     ):
+        # Allowlist of valid notification column names to prevent SQL injection
+        allowed_columns = {
+            "expiry_today_notification",
+            "expiry_3days_notification",
+            "expiry_7days_notification",
+            "pending_payment_notification",
+            "birthday_notification",
+            "trainer_notification",
+        }
+
+        if column not in allowed_columns:
+            raise ValueError(f"Invalid column name: {column}")
 
         conn = get_connection()
 

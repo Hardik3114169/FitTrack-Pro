@@ -14,6 +14,7 @@ from services.payment_service import PaymentService
 import os
 import shutil
 import time
+from utils.resource_path import get_writable_path
 
 
 
@@ -675,7 +676,7 @@ class MemberUI:
                 return
 
             os.makedirs(
-                "member_photos",    # folder for storing member photos  
+                get_writable_path("member_photos"),    # folder for storing member photos  
                 exist_ok=True
             )
 
@@ -693,7 +694,9 @@ class MemberUI:
             if not phone:
 
                 messagebox.showwarning(
+
                     "Warning",
+
                     "Enter phone number first"
                 )
 
@@ -705,17 +708,19 @@ class MemberUI:
                 f"{member_name}_{phone}{extension}"      # create filename  
             )
 
-            destination = os.path.join(
+            relative_destination = os.path.join(
                 "member_photos",
                 filename
             )
+            
+            destination = get_writable_path(relative_destination)
 
             shutil.copy(          # copy the file to the destination
                 filepath,
                 destination
             )
 
-            self.photo_path = destination     # store photo path
+            self.photo_path = relative_destination     # store photo path
 
             messagebox.showinfo(
                 "Success",
@@ -725,11 +730,6 @@ class MemberUI:
     # ADD MEMBER
     
     def add_member(self):
-        """
-        Validates input fields, creates a new Member object, and saves it to the database.
-        Also calculates membership fees and generates an initial payment record.
-        Prevents duplicate entries based on phone number and email.
-        """
 
         try:
             # Check for duplicate member
@@ -883,10 +883,10 @@ class MemberUI:
             "values"
         )
 
-        self.selected_member_id = values[0]
+        member_id = values[0]
 
         member = MemberService.get_member_by_id(
-            self.selected_member_id
+            member_id
         )
 
         if not member:
@@ -894,19 +894,22 @@ class MemberUI:
 
         self.clear_fields()
 
+        self.selected_member_id = member_id
+
         # ================= BASIC DETAILS =================
 
-        self.entries["Name"].insert(0, member[1])
+        self.entries["Name"].insert(0, member[1] if member[1] is not None else "")
 
-        self.entries["Age"].insert(0, member[2])
+        self.entries["Age"].insert(0, member[2] if member[2] is not None else "")
 
-        self.gender_box.set(member[3])
+        self.gender_box.set(member[3] if member[3] is not None else "")
 
-        self.entries["Phone"].insert(0, member[4])
+        self.entries["Phone"].insert(0, member[4] if member[4] is not None else "")
 
-        self.entries["Email"].insert(0, member[5])
+        self.entries["Email"].insert(0, member[5] if member[5] is not None else "")
 
-        self.dob_entry.set_date(member[6])
+        if member[6]:
+            self.dob_entry.set_date(member[6])
 
         self.entries["Address"].insert(
             0,
@@ -934,6 +937,12 @@ class MemberUI:
         self.expiry_date.set_date(member[13])
 
         trainer_id = member[14]
+        trainer_name = ""
+        for name, tid in self.trainer_data.items():
+            if tid == trainer_id:
+                trainer_name = name
+                break
+        self.trainer_box.set(trainer_name)
 
         self.medical_text.insert(
             "1.0",

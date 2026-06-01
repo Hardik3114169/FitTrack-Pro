@@ -103,11 +103,17 @@ class DietService:
         conn = get_connection()
         cursor = conn.cursor()
 
-        query = """
-            DELETE FROM diet_plans
-            WHERE diet_id=%s
-        """
+        # Delete related assignments first (foreign key constraint)
+        cursor.execute(
+            "DELETE FROM diet_assignments WHERE diet_id=%s",
+            (diet_id,)
+        )
 
-        cursor.execute(query, (diet_id,))
+        # Now safe to delete the diet plan
+        cursor.execute(
+            "DELETE FROM diet_plans WHERE diet_id=%s",
+            (diet_id,)
+        )
+
         conn.commit()
         conn.close()

@@ -200,10 +200,12 @@ class MembershipPlanUI:
 
         values = self.tree.item(selected, "values")
 
-        self.selected_plan_id = values[0]
+        plan_id = values[0]
 
         # Populate form with selected plan data
         self.clear_fields()
+        
+        self.selected_plan_id = plan_id
         self.plan_name_entry.insert(0, values[1])
         self.duration_entry.insert(0, values[2])
         self.price_entry.insert(0, values[3])

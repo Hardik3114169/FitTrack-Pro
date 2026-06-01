@@ -7,6 +7,8 @@ from utils.session import Session
 from PIL import Image
 from PIL import ImageTk
 from services.settings_service import SettingsService
+from utils.resource_path import resource_path
+import os
 
 
 # LOGIN UI CLASS
@@ -28,9 +30,16 @@ class LoginUI:
 
         # ================= LOGO DISPLAY =================
         # If a custom logo exists, open it, resize it, and display it at the top
-        if logo_path:
+        if logo_path and os.path.exists(logo_path):
+        
+            logo_path = resource_path(
+                logo_path
+            )
+
             image = Image.open(logo_path)
-            image = image.resize((120, 120))
+
+            image = image.resize((120,120))
+
             self.logo_image = ImageTk.PhotoImage(image)
 
             tb.Label(

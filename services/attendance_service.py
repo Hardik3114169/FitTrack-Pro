@@ -96,6 +96,7 @@ class AttendanceService:
             FROM attendance a
             JOIN members m
             ON a.member_id = m.member_id
+            WHERE a.attendance_date = CURRENT_DATE
             ORDER BY a.attendance_id DESC
         """
 

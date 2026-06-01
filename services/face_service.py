@@ -1,8 +1,9 @@
 import face_recognition
 import cv2
-
+import os
 from services.member_service import MemberService
 from services.attendance_service import AttendanceService
+from utils.resource_path import get_writable_path
 
 
 class FaceService:
@@ -64,8 +65,11 @@ class FaceService:
 
             return None
 
+        temp_path = get_writable_path("temp/current_face.jpg")
+        os.makedirs(os.path.dirname(temp_path), exist_ok=True)
+
         cv2.imwrite(
-            "temp/current_face.jpg",
+            temp_path,
             frame
         )
 
@@ -83,9 +87,9 @@ class FaceService:
 
             match = FaceService.recognize_face(
 
-                photo_path,
+                get_writable_path(photo_path),
 
-                "temp/current_face.jpg"
+                get_writable_path("temp/current_face.jpg")
             )
 
             if match:

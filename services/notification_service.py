@@ -177,7 +177,7 @@ class NotificationService:
             # TODAY
             today = NotificationService.get_expiring_today()
 
-            if settings[5] and today:
+            if today:
 
                 names = ", ".join(
                     [row[0] for row in today]
@@ -220,12 +220,12 @@ class NotificationService:
                     names
                 )
 
-        # EXPIRED       
+        # EXPIRED
         expired = (
             NotificationService.get_expired_members()
         )
 
-        if expired:
+        if settings[5] and expired:
 
             names = ", ".join(
                 [row[0] for row in expired]

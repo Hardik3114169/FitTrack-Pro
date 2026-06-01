@@ -1,10 +1,13 @@
 # pyrefly: ignore [missing-import]
 import ttkbootstrap as tb
 
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox,Toplevel
 
 from models.workout_plan_model import WorkoutPlan
 from services.workout_service import WorkoutService
+
+from services.member_service import MemberService
+from services.workout_assignment_service import WorkoutAssignmentService
 
 
 class WorkoutUI:
@@ -82,7 +85,7 @@ class WorkoutUI:
         button_frame = tb.Frame(self.frame)
         button_frame.grid(row=5, column=0, columnspan=4, pady=20, sticky="ew")
 
-        for col_idx in range(3):
+        for col_idx in range(4):
             button_frame.columnconfigure(col_idx, weight=1)
 
         # ================= BUTTONS =================
@@ -107,6 +110,19 @@ class WorkoutUI:
             bootstyle="danger",
             command=self.delete_workout
         ).grid(row=0, column=2, padx=10, sticky="ew")
+
+
+        tb.Button(
+            button_frame,
+            text="Assign To Member",
+            bootstyle="info",
+            command=self.assign_workout
+        ).grid(
+            row=0,
+            column=3,
+            padx=10,
+            sticky="ew"
+        )
 
         # ================= TREEVIEW FRAME =================
 
@@ -198,10 +214,12 @@ class WorkoutUI:
 
         values = self.tree.item(selected, "values")
 
-        self.selected_workout_id = values[0]
+        workout_id = values[0]
 
         # Fill form fields with selected row data
         self.clear_fields()
+        
+        self.selected_workout_id = workout_id
         self.workout_name_entry.insert(0, values[1])
         self.goal_box.set(values[2])
         self.duration_entry.insert(0, values[3])
@@ -264,3 +282,94 @@ class WorkoutUI:
         self.goal_box.set("")  # reset combobox
         self.exercise_text.delete("1.0", "end")
         self.selected_workout_id = None
+
+
+    def assign_workout(self):
+
+        selected = self.tree.focus()
+
+        if not selected:
+
+            messagebox.showwarning(
+                "Warning",
+                "Select workout plan"
+            )
+
+            return
+
+        values = self.tree.item(
+            selected,
+            "values"
+        )
+
+        workout_id = values[0]
+
+        win = Toplevel()
+
+        win.title("Assign Workout")
+
+        tb.Label(
+            win,
+            text="Select Member"
+        ).pack(
+            pady=10
+        )
+
+        member_box = ttk.Combobox(
+            win,
+            width=30
+        )
+
+        members = MemberService.get_all_members()
+
+        member_map = {}
+
+        names = []
+
+        for m in members:
+
+            names.append(m[1])
+
+            member_map[m[1]] = m[0]
+
+        member_box["values"] = names
+
+        member_box.pack(
+            pady=10
+        )
+
+        def save():
+
+            member_id = member_map[
+                member_box.get()
+            ]
+
+            WorkoutAssignmentService.assign_workout(
+
+                member_id,
+
+                workout_id
+            )
+
+            messagebox.showinfo(
+
+                "Success",
+
+                "Workout Assigned"
+            )
+
+            win.destroy()
+
+        tb.Button(
+
+            win,
+
+            text="Assign",
+
+            bootstyle="success",
+
+            command=save
+
+        ).pack(
+            pady=10
+        )

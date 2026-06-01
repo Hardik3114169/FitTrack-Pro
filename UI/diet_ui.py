@@ -1,10 +1,12 @@
 # pyrefly: ignore [missing-import]
 import ttkbootstrap as tb
 
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, Toplevel
 
 from models.diet_plan_model import DietPlan
 from services.diet_service import DietService
+from services.member_service import MemberService
+from services.diet_assignment_service import DietAssignmentService
 
 
 class DietUI:
@@ -83,7 +85,7 @@ class DietUI:
         button_frame = tb.Frame(self.frame)
         button_frame.grid(row=5, column=0, columnspan=4, pady=20, sticky="ew")
 
-        for col_idx in range(3):
+        for col_idx in range(4):
             button_frame.columnconfigure(col_idx, weight=1)
 
         # ================= BUTTONS =================
@@ -108,6 +110,19 @@ class DietUI:
             bootstyle="danger",
             command=self.delete_diet
         ).grid(row=0, column=2, padx=10, sticky="ew")
+
+
+        tb.Button(
+            button_frame,
+            text="Assign To Member",
+            bootstyle="info",
+            command=self.assign_diet
+        ).grid(
+            row=0,
+            column=3,
+            padx=10,
+            sticky="ew"
+        )
 
         # ================= TREEVIEW FRAME =================
 
@@ -199,10 +214,12 @@ class DietUI:
 
         values = self.tree.item(selected, "values")
 
-        self.selected_diet_id = values[0]
+        diet_id = values[0]
 
         # Populate form fields from the selected row
         self.clear_fields()
+        
+        self.selected_diet_id = diet_id
         self.diet_name_entry.insert(0, values[1])
         self.calories_entry.insert(0, values[2])
         self.goal_box.set(values[3])
@@ -265,3 +282,97 @@ class DietUI:
         self.goal_box.set("")  # reset combobox
         self.meal_text.delete("1.0", "end")
         self.selected_diet_id = None
+
+
+
+    def assign_diet(self):
+
+        selected = self.tree.focus()
+
+        if not selected:
+
+            messagebox.showwarning(
+                "Warning",
+                "Select diet plan"
+            )
+
+            return
+
+        values = self.tree.item(
+            selected,
+            "values"
+        )
+
+        diet_id = values[0]
+
+        win = Toplevel()
+
+        win.title("Assign Diet")
+
+        tb.Label(
+            win,
+            text="Select Member"
+        ).pack(
+            pady=10
+        )
+
+        member_box = ttk.Combobox(
+            win,
+            width=30
+        )
+
+        members = (
+            MemberService.get_all_members()
+        )
+
+        member_map = {}
+
+        names = []
+
+        for m in members:
+
+            names.append(m[1])
+
+            member_map[m[1]] = m[0]
+
+        member_box["values"] = names
+
+        member_box.pack(
+            pady=10
+        )
+
+        def save():
+
+            member_id = member_map[
+                member_box.get()
+            ]
+
+            DietAssignmentService.assign_diet(
+
+                member_id,
+
+                diet_id
+            )
+
+            messagebox.showinfo(
+
+                "Success",
+
+                "Diet Assigned"
+            )
+
+            win.destroy()
+
+        tb.Button(
+
+            win,
+
+            text="Assign",
+
+            bootstyle="success",
+
+            command=save
+
+        ).pack(
+            pady=10
+        )

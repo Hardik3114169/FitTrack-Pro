@@ -1,5 +1,3 @@
-from UI import settings_ui
-from UI import settings_ui
 from services.settings_service import SettingsService
 from reportlab.platypus import (
     SimpleDocTemplate,
@@ -13,6 +11,9 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import letter
 
 from datetime import datetime
+import os
+
+from utils.resource_path import get_writable_path, resource_path
 
 
 class ReceiptService:
@@ -33,7 +34,9 @@ class ReceiptService:
 
         gym_address = settings[4]
 
-        invoice_number = payment_data[0]
+        # Treeview columns: [0]=Payment ID, [1]=Member Name, [2]=Amount,
+        # [3]=GST, [4]=Pending Due, [5]=Method, [6]=Invoice, [7]=Date, [8]=Renewal
+        invoice_number = payment_data[6]
 
         member_name = payment_data[1]
 
@@ -45,9 +48,12 @@ class ReceiptService:
 
         payment_method = payment_data[5]
 
-        payment_date = payment_data[6]
+        payment_date = payment_data[7]
 
-        filename = f"receipts/Receipt_{invoice_number}.pdf"
+        receipts_dir = get_writable_path("receipts")
+        os.makedirs(receipts_dir, exist_ok=True)
+
+        filename = os.path.join(receipts_dir, f"Receipt_{invoice_number}.pdf")
 
         pdf = SimpleDocTemplate(
             filename,
@@ -63,18 +69,23 @@ class ReceiptService:
         # LOGO
         
         if logo_path:
+            resolved_path = resource_path(logo_path)
+            if not os.path.exists(resolved_path):
+                resolved_path = logo_path
 
-            logo = Image(
-                logo_path,
-                width=80,
-                height=80
-            )
-
-            elements.append(logo)
-
-            elements.append(
-                Spacer(1, 20)
-            )
+            if os.path.exists(resolved_path):
+                try:
+                    logo = Image(
+                        resolved_path,
+                        width=80,
+                        height=80
+                    )
+                    elements.append(logo)
+                    elements.append(
+                        Spacer(1, 20)
+                    )
+                except Exception as e:
+                    print("Error loading logo in receipt:", e)
 
         
         # TITLE
@@ -141,5 +152,11 @@ class ReceiptService:
         # BUILD PDF
         
         pdf.build(elements)
+
+        # Auto-open the generated receipt
+        try:
+            os.startfile(filename)
+        except Exception as e:
+            print("Could not auto-open receipt:", e)
 
         return filename

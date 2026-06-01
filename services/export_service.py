@@ -13,6 +13,8 @@ from reportlab.lib.styles import getSampleStyleSheet
 
 from reportlab.lib.pagesizes import letter
 
+from utils.resource_path import get_writable_path, resource_path
+
 
 class ExportService:
 
@@ -26,19 +28,27 @@ class ExportService:
             columns=columns
         )
 
-        folder = "reports/csv"
+        folder = get_writable_path("reports/csv")
 
         os.makedirs(
             folder,
             exist_ok=True
         )
 
-        filepath = f"{folder}/{filename}"
+        filepath = os.path.join(folder, filename)
 
         df.to_csv(
             filepath,
             index=False
         )
+
+        # Auto-open after export
+        try:
+            os.startfile(filepath)
+        except Exception as e:
+            print("Could not auto-open CSV:", e)
+
+        return filepath
 
     
     # EXPORT EXCEL
@@ -51,19 +61,27 @@ class ExportService:
             columns=columns
         )
 
-        folder = "reports/excel"
+        folder = get_writable_path("reports/excel")
 
         os.makedirs(
             folder,
             exist_ok=True
         )
 
-        filepath = f"{folder}/{filename}"
+        filepath = os.path.join(folder, filename)
 
         df.to_excel(
             filepath,
             index=False
         )
+
+        # Auto-open after export
+        try:
+            os.startfile(filepath)
+        except Exception as e:
+            print("Could not auto-open Excel:", e)
+
+        return filepath
 
     
     # EXPORT PDF
@@ -79,14 +97,14 @@ class ExportService:
 
         gst_number = settings[3]
 
-        folder = "reports/pdf"
+        folder = get_writable_path("reports/pdf")
 
         os.makedirs(
             folder,
             exist_ok=True
         )
 
-        filepath = f"{folder}/{filename}"
+        filepath = os.path.join(folder, filename)
 
         pdf = SimpleDocTemplate(
             filepath,
@@ -97,20 +115,24 @@ class ExportService:
 
         elements = []
 
-
         if logo_path:
-
-            logo = Image(
-                logo_path,
-                width=80,
-                height=80
-            )
-
-            elements.append(logo)
-
-            elements.append(
-                Spacer(1, 20)
-            )
+            resolved_path = resource_path(logo_path)
+            if not os.path.exists(resolved_path):
+                resolved_path = logo_path
+                
+            if os.path.exists(resolved_path):
+                try:
+                    logo = Image(
+                        resolved_path,
+                        width=80,
+                        height=80
+                    )
+                    elements.append(logo)
+                    elements.append(
+                        Spacer(1, 20)
+                    )
+                except Exception as e:
+                    print("Error loading logo in PDF:", e)
 
         title = Paragraph(
             f"<b>{gym_name} Report</b>",
@@ -122,13 +144,13 @@ class ExportService:
             styles['BodyText']
         )
 
-        elements.append(gst)
+        elements.append(title)
 
         elements.append(
             Spacer(1, 20)
         )
 
-        elements.append(title)
+        elements.append(gst)
 
         elements.append(
             Spacer(1, 20)
@@ -152,3 +174,11 @@ class ExportService:
             )
 
         pdf.build(elements)
+
+        # Auto-open after export
+        try:
+            os.startfile(filepath)
+        except Exception as e:
+            print("Could not auto-open PDF:", e)
+
+        return filepath

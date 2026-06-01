@@ -2,7 +2,6 @@ psycopg2         # PostgreSQL database adapter
 ttkbootstrap     # Themed Tkinter for modern UI
 pillow            # Image processing library
 pandas           # Data manipulation and analysis
-matplotlib       # Plotting library
 openpyxl         # Excel file processing
 reportlab        # PDF generation library
 plyer            # Cross-platform notification library

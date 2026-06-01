@@ -8,7 +8,7 @@ from services.trainer_service import TrainerService
 
 
 class TrainerUI:
-    """Interface for trainer CRUD operations and roster management."""
+
 
     def __init__(self, root):
 

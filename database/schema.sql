@@ -1,4 +1,5 @@
 
+
 CREATE TABLE IF NOT EXISTS users (
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(100) UNIQUE NOT NULL,
@@ -39,7 +40,7 @@ CREATE TABLE IF NOT EXISTS attendance (
     member_id INTEGER REFERENCES members(member_id),
     checkin_time TIMESTAMP,
     checkout_time TIMESTAMP,
-    date DATE
+    attendance_date DATE
 );
 
 CREATE TABLE IF NOT EXISTS payments (
@@ -68,19 +69,6 @@ ADD CONSTRAINT unique_member_email UNIQUE(email);
 ALTER TABLE trainers
 ADD CONSTRAINT unique_trainer_contact UNIQUE(contact_number);
 
-
-CREATE TABLE attendance (
-
-    attendance_id SERIAL PRIMARY KEY,
-
-    member_id INTEGER REFERENCES members(member_id),
-
-    checkin_time TIMESTAMP,
-
-    checkout_time TIMESTAMP,
-
-    attendance_date DATE
-);
 
 CREATE TABLE IF NOT EXISTS membership_plans (
 
@@ -175,3 +163,52 @@ VALUES
 
 ('trainer1', 'trainer123', 'Trainer');
 
+
+
+select * from attendance;
+
+trainer_id
+
+
+
+
+CREATE TABLE IF NOT EXISTS settings (
+
+    setting_id SERIAL PRIMARY KEY,
+
+    gym_name VARCHAR(100),
+
+    gym_logo TEXT,
+
+    gst_number VARCHAR(50),
+
+    gym_address TEXT,
+
+    expiry_today_notification BOOLEAN DEFAULT TRUE,
+
+    expiry_3days_notification BOOLEAN DEFAULT TRUE,
+
+    expiry_7days_notification BOOLEAN DEFAULT TRUE,
+
+    pending_payment_notification BOOLEAN DEFAULT TRUE,
+
+    birthday_notification BOOLEAN DEFAULT TRUE,
+
+    trainer_notification BOOLEAN DEFAULT TRUE
+);
+
+INSERT INTO settings
+(
+    gym_name
+)
+
+SELECT
+    'FitTrack Pro'
+
+WHERE NOT EXISTS (
+    SELECT 1 FROM settings
+);
+SELECT member_id,
+       name,
+       photo_path
+FROM members;

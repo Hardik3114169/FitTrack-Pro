@@ -148,7 +148,7 @@ class TrainerService:
 
     # Check duplicate trainer
     @staticmethod
-    def trainer_exists(phone, email):
+    def trainer_exists(phone):
 
         conn = get_connection()
 
@@ -157,12 +157,11 @@ class TrainerService:
         query = """
             SELECT * FROM trainers
             WHERE contact_number = %s
-            OR email = %s
         """
 
         cursor.execute(
             query,
-            (phone, email)
+            (phone,)
         )
 
         trainer = cursor.fetchone()

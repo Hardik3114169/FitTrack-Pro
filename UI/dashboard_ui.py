@@ -17,6 +17,10 @@ from UI.report_ui import ReportUI
 from services.settings_service import SettingsService
 from PIL import Image
 from PIL import ImageTk
+from UI.assignment_ui import AssignmentUI
+from UI.settings_ui import SettingsUI
+import os
+from utils.resource_path import resource_path
 
 
 # DASHBOARD UI CLASS
@@ -55,13 +59,21 @@ class DashboardUI:
         # ================= LOGO =================
         # If a custom logo exists, load, resize, and display it at the top of the sidebar
         if logo_path:
-            image = Image.open(logo_path)
-            image = image.resize((100, 100))
-            self.logo_image = ImageTk.PhotoImage(image)
-            tb.Label(
-                self.sidebar,
-                image=self.logo_image
-            ).pack(pady=10)
+            resolved_path = resource_path(logo_path)
+            if not os.path.exists(resolved_path):
+                resolved_path = logo_path
+            
+            if os.path.exists(resolved_path):
+                try:
+                    image = Image.open(resolved_path)
+                    image = image.resize((100, 100))
+                    self.logo_image = ImageTk.PhotoImage(image)
+                    tb.Label(
+                        self.sidebar,
+                        image=self.logo_image
+                    ).pack(pady=10)
+                except Exception as e:
+                    print("Error loading logo image:", e)
 
 
 
@@ -88,6 +100,7 @@ class DashboardUI:
                 ("Membership Plans", self.open_membership_plans),
                 ("Workout Plans", self.open_workouts),
                 ("Diet Plans", self.open_diets),
+                ("Assignments", self.open_assignments),
                 ("Reports", self.open_reports),
                 ("AI Assistant", self.open_chatbot),
                 ("Settings", self.open_settings)
@@ -104,7 +117,8 @@ class DashboardUI:
                 ("Dashboard", self.open_dashboard),
                 ("Attendance", self.open_attendance),
                 ("Workout Plans", self.open_workouts),
-                ("Diet Plans", self.open_diets)
+                ("Diet Plans", self.open_diets),
+                ("Assignments", self.open_assignments)
             ]
         else:
             menu_items = [] # if the role is neither admin, receptionist, nor trainer then show no menu items
@@ -223,10 +237,10 @@ class DashboardUI:
             1
         )
 
-        # TODAY'S REVENUE
+        # TOTAL REVENUE
         self.create_card(
             cards_frame,
-            "Today's Revenue",
+            "Total Revenue",
             f"₹{PaymentService.get_total_revenue()}",
             1,
             0
@@ -379,7 +393,7 @@ class DashboardUI:
     def open_settings(self):
         for widget in self.content.winfo_children():
             widget.destroy()
-        from UI.settings_ui import SettingsUI
+        
         SettingsUI(self.content)
 
     # Chatbot screen
@@ -389,3 +403,13 @@ class DashboardUI:
             widget.destroy()
         from UI.chatbot_ui import ChatbotUI
         ChatbotUI(self.content)
+
+
+    def open_assignments(self):
+
+        for widget in self.content.winfo_children():
+            widget.destroy()
+
+        AssignmentUI(
+            self.content
+        )

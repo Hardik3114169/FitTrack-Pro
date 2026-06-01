@@ -108,11 +108,17 @@ class WorkoutService:
         conn = get_connection()
         cursor = conn.cursor()
 
-        query = """
-            DELETE FROM workout_plans
-            WHERE workout_id=%s
-        """
+        # Delete related assignments first (foreign key constraint)
+        cursor.execute(
+            "DELETE FROM workout_assignments WHERE workout_id=%s",
+            (workout_id,)
+        )
 
-        cursor.execute(query, (workout_id,))
+        # Now safe to delete the workout plan
+        cursor.execute(
+            "DELETE FROM workout_plans WHERE workout_id=%s",
+            (workout_id,)
+        )
+
         conn.commit()
         conn.close()
